@@ -1,0 +1,438 @@
+/* TheSeasons Bold */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap");
+/* Breakpoints represent the MAXIMUM viewport limit for that device category */
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role=list],
+ol[role=list] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100%;
+  line-height: 1.5;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  -webkit-text-decoration-skip: ink;
+          text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.img-card {
+  -webkit-user-drag: none;
+  height: auto;
+  transition: transform 0.25s ease-out;
+}
+.img-card:hover {
+  transform: scale(1.05);
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+}
+
+.text-wrapper {
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0px;
+}
+.text-wrapper .text-container {
+  width: 100%;
+  max-width: 731px;
+  margin-inline: 20px;
+}
+.text-wrapper .text-container h3 {
+  font-weight: 700;
+}
+.text-wrapper .text-container p {
+  margin-top: 30px;
+  line-height: 100%;
+  font-weight: 400;
+}
+
+.image-wrapper {
+  height: 100dvh;
+  width: 100%;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.card {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  background-color: #f2f2f2;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  will-change: transform, opacity;
+  transition: none !important;
+  overflow: hidden;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #f2f2f2;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+@font-face {
+  font-family: "TheSeasons";
+  src: url("../fonts/fsp_demo_the_seasons/Fontspring-DEMO-theseasons-lt.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Calibri Regular */
+@font-face {
+  font-family: "Calibri";
+  src: url("../fonts/calibri/Calibrilight.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* External Google CDN Font imports */
+body {
+  background-color: #f2f2f2;
+  color: #000000;
+  font-family: "Calibri", sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  text-transform: none;
+  margin: 0;
+}
+
+h1 {
+  font-family: "TheSeasons", serif;
+  font-size: clamp(65px, 12.7272727273px + 13.9393939394vw, 180px);
+  font-weight: 700;
+}
+
+h2 {
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: clamp(24px, 21.2727272727px + 0.7272727273vw, 30px);
+  font-weight: 500;
+}
+
+h3 {
+  font-family: "TheSeasons", serif;
+  font-size: clamp(20px, 17.2727272727px + 0.7272727273vw, 26px);
+  font-weight: 700;
+}
+
+p {
+  font-family: "Calibri", sans-serif;
+  font-size: clamp(14px, 10.8181818182px + 0.8484848485vw, 21px);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 16px;
+}
+
+.hero {
+  overflow: hidden;
+}
+.hero .hero-image {
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("../../assets/images/hero-img.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 12%;
+}
+@media (max-width: 425px) {
+  .hero .hero-image {
+    background-position: 68% center;
+  }
+}
+.hero .hero-image .hero-image,
+.hero .hero-image .hero-text,
+.hero .hero-image h1,
+.hero .hero-image .horizontal-line {
+  will-change: transform, opacity;
+}
+.hero .hero-image .hero-text {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0px;
+  flex-direction: column;
+  gap: 30px;
+  color: #ffffff;
+  text-align: center;
+  padding-bottom: 70px;
+}
+@media (max-width: 425px) {
+  .hero .hero-image .hero-text {
+    gap: 50px;
+    padding-bottom: 200px;
+  }
+}
+.hero .hero-image .hero-text .logo-text,
+.hero .hero-image .hero-text .sub-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0px;
+  gap: 50px;
+}
+@media (max-width: 425px) {
+  .hero .hero-image .hero-text .logo-text,
+  .hero .hero-image .hero-text .sub-heading {
+    flex-direction: column;
+    gap: 22px;
+  }
+}
+.hero .hero-image .hero-text .logo-text p {
+  line-height: 24px;
+  font-size: 24px;
+}
+@media (max-width: 425px) {
+  .hero .hero-image .hero-text .logo-text p br {
+    display: none;
+  }
+}
+.hero .hero-image .hero-text .logo-text div {
+  border: 1px solid #ffffff;
+  padding: 36px 24px;
+  border-radius: 50%;
+}
+.hero .hero-image .hero-text .sub-heading p {
+  font-size: 30px;
+}
+
+.about .container h3,
+.about .container p {
+  will-change: transform, opacity;
+}
+@media (max-width: 768px) {
+  .about .container {
+    height: 450px;
+  }
+}
+@media (max-width: 425px) {
+  .about .container {
+    height: 350px;
+  }
+}
+
+.gallery {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.gallery .container {
+  height: 100%;
+  padding-inline: 10vw;
+}
+.gallery .image-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 160px;
+  height: 100%;
+  width: -moz-max-content;
+  width: max-content;
+}
+.gallery .img-wrap {
+  flex-shrink: 0;
+  width: 30vw;
+  max-height: 75dvh;
+}
+.gallery .img-wrap.vertical-svg {
+  height: 30vw;
+  max-height: 75dvh;
+}
+.gallery .img-wrap img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  display: block;
+}
+
+.brand .container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0px;
+  flex-direction: column;
+}
+.brand .container .text-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  text-align: left;
+}
+
+.typo .container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0px;
+  flex-direction: column;
+}
+.typo .container .text-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  text-align: left;
+}
+
+.social .text-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0px;
+  flex-direction: column;
+  text-align: center;
+}
+.social .text-wrapper .social-links {
+  margin-top: 30px;
+  font-weight: 700;
+}
+.social .text-wrapper .social-links span {
+  font-weight: 400;
+}
+
+footer .image-container {
+  border: 1px solid red;
+  height: 100dvh;
+}/*# sourceMappingURL=style.css.map */

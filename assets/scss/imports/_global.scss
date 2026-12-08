@@ -1,0 +1,106 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+// Strictly structure and custom interactive states
+.img-card {
+  -webkit-user-drag: none;
+  height: auto;
+  transition: transform 0.25s ease-out;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  // margin-inline: 20px;
+  // margin: 0;
+  // padding-left: 5vw;
+  // padding-right: 0;
+}
+
+.text-wrapper {
+  height: 100dvh;
+  width: 100%;
+  @include flex-center;
+  // border: 1px solid red;
+
+  .text-container {
+    width: 100%;
+    max-width: 731px; // Responsive fix so mobile screens don't overflow
+    margin-inline: 20px;
+    // border: 1px solid red;
+
+    h3 {
+      font-weight: 700;
+    }
+
+    p {
+      margin-top: 30px;
+      line-height: 100%;
+      font-weight: 400;
+    }
+  }
+}
+
+.image-wrapper {
+  height: 100dvh;
+  width: 100%;
+  // border: 1px solid red;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  background-color: $color-bg;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  will-change: transform, opacity;
+  transition: none !important; // Ensures no CSS transition fights GSAP
+  overflow: hidden;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: $color-bg;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  // mix-blend-mode: difference; // Automatically inverts color over light images
+  will-change: transform, opacity;
+
+  // Hide custom dot on mobile and touchscreens
+  @media (pointer: coarse) {
+    display: none;
+  }
+}

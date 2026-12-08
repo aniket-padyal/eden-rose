@@ -1,0 +1,71 @@
+@use "sass:math";
+@use "sass:map";
+@use "sass:meta";
+@use "variables" as *;
+
+// Helper function to strip units for safe internal calculations
+@function strip-unit($number) {
+  @if meta.type-of($number) == "number" and not math.is-unitless($number) {
+    @return math.div($number, $number * 0 + 1);
+  }
+  @return $number;
+}
+
+// Fixed mixin for fluid text
+@mixin fluid-font($min-size, $max-size, $min-vw: 375px, $max-vw: 1200px) {
+  // Strip units to keep mathematical slopes clean
+  $u1: strip-unit($min-size);
+  $u2: strip-unit($max-size);
+  $u3: strip-unit($min-vw);
+  $u4: strip-unit($max-vw);
+
+  $slope: math.div($u2 - $u1, $u4 - $u3);
+  $intercept: $u1 - $slope * $u3;
+
+  // Output using clean CSS unit concatenation
+  font-size: clamp(
+    #{min($min-size, $max-size)},
+    #{$intercept}px + #{$slope * 100}vw,
+    #{max($min-size, $max-size)}
+  );
+}
+
+// Highly optimized Flex structural shorthand
+@mixin flex(
+  $direction: row,
+  $justify: flex-start,
+  $align: stretch,
+  $wrap: nowrap,
+  $gap: 0px
+) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+  gap: $gap;
+}
+
+// Layout helper compositions
+@mixin flex-center() {
+  @include flex(row, center, center);
+}
+
+@mixin justify-between() {
+  @include flex(row, space-between, center);
+}
+
+// Media Query manager (Max-width approach)
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else if meta.type-of($breakpoint) == "number" {
+    @media (max-width: $breakpoint) {
+      @content;
+    }
+  } @else {
+    @warn "Invalid breakpoint: #{$breakpoint}. Use a map key or a pixel value.";
+  }
+}

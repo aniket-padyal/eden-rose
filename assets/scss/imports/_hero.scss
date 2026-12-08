@@ -1,0 +1,79 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.hero {
+  overflow: hidden;
+  .hero-image {
+    height: 100dvh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+      url("../../assets/images/hero-img.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 12%;
+
+    @include respond-to("mobile-lg") {
+      background-position: 68% center;
+    }
+
+    .hero-image,
+    .hero-text,
+    h1,
+    .horizontal-line {
+      will-change: transform, opacity;
+    }
+
+    .hero-text {
+      width: 100%;
+      height: 100%;
+      @include flex-center;
+      flex-direction: column;
+      gap: 30px;
+      color: #ffffff;
+      text-align: center;
+      padding-bottom: 70px;
+
+      @include respond-to("mobile-lg") {
+        gap: 50px;
+        padding-bottom: 200px;
+      }
+
+      .logo-text,
+      .sub-heading {
+        @include justify-between;
+        gap: 50px;
+
+        @include respond-to("mobile-lg") {
+          flex-direction: column;
+          gap: 22px;
+        }
+      }
+
+      .logo-text {
+        p {
+          line-height: 24px;
+          font-size: 24px;
+
+          br {
+            @include respond-to("mobile-lg") {
+              display: none;
+            }
+          }
+        }
+
+        div {
+          border: 1px solid #ffffff;
+          padding: 36px 24px;
+          border-radius: 50%;
+        }
+      }
+
+      .sub-heading p {
+        font-size: 30px;
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+// style.scss (The master file that browser reads)
+
+// 1. Config and Tools (Must be loaded first, generates no CSS)
+@use "imports/variables" as *;
+@use "imports/mixins" as *;
+
+// 2. Base & Resets (Order matters here!)
+@use "imports/reset.scss";
+@use "imports/global.scss";
+@use "imports/typography.scss";
+
+@use "imports/hero.scss";
+@use "imports/about.scss";
+@use "imports/_gallery.scss";
+@use "imports/_brand.scss";
+@use "imports/_typo.scss";
+@use "imports/_social.scss";
+@use "imports/footer.scss";

@@ -1,0 +1,13 @@
+/* Breakpoints represent the MAXIMUM viewport limit for that device category */
+$breakpoints: (
+  "mobile-sm": 375px,
+  "mobile-lg": 425px,
+  "tablet": 768px,
+  "laptop": 1024px, // Styles inside @include respond-to('laptop') hit 1024px and below
+);
+
+// Semantic Design Token Colors
+// $color-bg: #000000;
+// $color-text: #f2f2f2;
+$color-bg: #f2f2f2;
+$color-text: #000000;

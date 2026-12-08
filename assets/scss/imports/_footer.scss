@@ -1,0 +1,9 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+footer {
+  .image-container {
+    border: 1px solid red;
+    height: 100dvh;
+  }
+}

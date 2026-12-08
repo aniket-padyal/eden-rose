@@ -1,0 +1,17 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.about .container {
+  h3,
+  p {
+    will-change: transform, opacity;
+  }
+
+  @include respond-to("tablet") {
+    height: 450px;
+  }
+
+  @include respond-to("mobile-lg") {
+    height: 350px;
+  }
+}

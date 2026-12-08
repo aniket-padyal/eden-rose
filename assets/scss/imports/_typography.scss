@@ -1,0 +1,65 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+/* TheSeasons Bold */
+@font-face {
+  font-family: "TheSeasons";
+  src: url("../fonts/fsp_demo_the_seasons/Fontspring-DEMO-theseasons-lt.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Calibri Regular */
+@font-face {
+  font-family: "Calibri";
+  src: url("../fonts/calibri/Calibrilight.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* External Google CDN Font imports */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-color: $color-bg;
+  color: $color-text;
+  font-family: "Calibri", sans-serif; 
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  text-transform: none;
+  margin: 0;
+}
+
+h1 {
+  font-family: "TheSeasons", serif;
+  @include fluid-font(65px, 180px);
+  font-weight: 700;
+}
+
+h2 {
+   font-family: "Hanken Grotesk", sans-serif;
+  @include fluid-font(24px, 30px);
+  font-weight: 500;
+}
+
+h3{
+  font-family: "TheSeasons", serif;
+  @include fluid-font(20px, 26px);
+  font-weight: 700;
+}
+
+p {
+  font-family: "Calibri", sans-serif;
+  @include fluid-font(14px, 21px);
+  // line-height: 1.6; 
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 16px;
+}
